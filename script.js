@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
            
             const projectCard = this.closest('.project-card');
-            const projectName = projectCard.querySelector('h3').textContent.toLowerCase().replace(/\s+/g, '-');
+            const projectName = projectCard.querySelector('h3').textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
             
             projectDetails.forEach(detail => {
